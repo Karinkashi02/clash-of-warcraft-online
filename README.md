@@ -6,12 +6,12 @@ The online page for **Clash of Warcraft**, a free, fan-made Warcraft III map. It
 
 ## What it does
 
-You pick one folder: `Documents\Warcraft III\CustomMapData\ClashOfWarcraft`. While the tab is open, the page
+You pick your `Documents\Warcraft III` folder. The page uses only `CustomMapData\ClashOfWarcraft` inside it. While the tab is open, it
 
 - reads `my_base.txt` and sends it to the online database when it changes
 - writes other players' bases to `rivals\rival1.txt` up to `rival20.txt`
 
-It can't open any other folder and it can't run programs. It never asks for a login, an email or a payment.
+The browser gives it no access outside the folder you pick, and it can't run programs. If you want to give it less, pick `CustomMapData\ClashOfWarcraft` directly. It never asks for a login, an email or a payment.
 
 ## Files
 

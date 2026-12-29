@@ -22,17 +22,17 @@
 <section class="hero">
   <div class="pitch">
     <h1>Raid other players’ bases, and let them raid yours</h1>
-    <p class="lead">Connect your save folder and keep this tab open while you play. Your base goes online, and other players' bases appear when you press PvP. There is nothing to download or install.</p>
+    <p class="lead">Connect your Warcraft III folder and keep this tab open while you play. Your base goes online, and other players' bases appear when you press PvP. There is nothing to download or install.</p>
 
     <div class="panel" id="panel">
       <p class="state" id="state" role="status" aria-live="polite">Not connected</p>
       <p class="detail" id="detail">You'll pick one folder, and your browser will ask you to confirm it.</p>
       <div class="actions">
-        <button id="connect" class="main" type="button">Connect my save folder</button>
+        <button id="connect" class="main" type="button">Connect my Warcraft III folder</button>
         <button id="offline" class="quiet" type="button" hidden>Take my base offline</button>
         <button id="forget" class="quiet" type="button" hidden>Disconnect folder</button>
       </div>
-      <p class="crumbs" id="crumbs"><span class="crumblabel">The folder to pick</span><span>Documents</span><span>Warcraft III</span><span>CustomMapData</span><b>ClashOfWarcraft</b></p>
+      <p class="crumbs" id="crumbs"><span class="crumblabel">The folder to pick</span><span>Documents</span><b>Warcraft III</b></p>
       <div class="kept" id="kept" hidden><p id="kepttext"></p><button id="replace" class="quiet" type="button">Replace them with online bases</button></div>
       <ol class="log" id="log" aria-label="What has happened so far" hidden></ol>
     </div>
@@ -49,14 +49,14 @@
   <h2>How to use it</h2>
   <ol>
     <li><h3>Play the map once</h3><p>The game makes your save folder by itself. Type <kbd>-save</kbd> in the game chat if you want to save right away.</p></li>
-    <li><h3>Connect the folder</h3><p>Press the button above and pick the <b>ClashOfWarcraft</b> folder. Choose <b>Allow</b> or <b>Save changes</b> when the browser asks.</p></li>
+    <li><h3>Connect the folder</h3><p>Press the button above and pick the <b>Warcraft III</b> folder inside Documents. Choose <b>Allow</b> or <b>Save changes</b> when the browser asks.</p></li>
     <li><h3>Keep the tab open and play</h3><p>In the game, press Find Match on your Town Hall, then choose PvP. New bases arrive every 5 minutes.</p></li>
   </ol>
 </section>
 
 <section class="access" id="access">
   <h2>What this page can access</h2>
-  <p class="wide">Your browser only opens the one folder you pick. This page can't see the rest of your computer, and it can't run programs on it.</p>
+  <p class="wide">Your browser gives this page permission for the Warcraft III folder you pick, and nothing outside it. The page then uses only <b>CustomMapData › ClashOfWarcraft</b> inside it. It doesn't open your maps, replays or settings, and it can't run programs.</p>
   <table>
     <tbody>
       <tr><th scope="row">Reads</th><td><code>my_base.txt</code>, the save the map writes for you.</td></tr>
@@ -71,6 +71,7 @@
 <section class="questions" id="questions">
   <h2>Questions</h2>
   <details><summary>Why does my browser warn me about editing files?</summary><p>Chrome and Edge show that message for every website that asks to use a folder. This page needs it to put rival bases where the game looks for them.</p></details>
+  <details><summary>Can I give it less than the whole Warcraft III folder?</summary><p>Yes. Pick Documents › Warcraft III › CustomMapData › ClashOfWarcraft instead. It works the same way.</p></details>
   <details><summary>Which browsers work?</summary><p>Chrome, Edge and Opera on a computer. Firefox and Safari don't let websites use a folder.</p></details>
   <details><summary>Do I lose anything when somebody raids me?</summary><p>No. Other players attack a copy of your base. Your own base, gold and trophies stay as they are.</p></details>
   <details><summary>Do I have to connect every time?</summary><p>You pick the folder once. On later visits, press Reconnect and allow it again if the browser asks.</p></details>

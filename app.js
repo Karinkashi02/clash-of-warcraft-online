@@ -1,5 +1,6 @@
 // Clash of Warcraft Online
-// While this tab is open it does two things in the folder you picked:
+// You pick the Warcraft III folder. The page uses only CustomMapData/ClashOfWarcraft inside it.
+// While this tab is open it does two things there:
 //   1. reads my_base.txt and sends it to the online database when it changes
 //   2. writes other players' bases to rivals/rival1.txt ... rival20.txt, where the map looks for PvP
 // The key below is the public one. It can only call three functions: save, rivals and remove.
@@ -212,16 +213,19 @@ $('connect').onclick = async () => {
     if (dir) { if (await dir.requestPermission({ mode: 'readwrite' }) !== 'granted') { show('warn', 'Not connected', 'The browser did not get permission. Press Reconnect to try again.'); return; } }
     else {
       dir = await window.showDirectoryPicker({ id: 'clash', mode: 'readwrite', startIn: 'documents' });
-      if (dir.name !== RIGHT) {
-        // somebody who picked the folder above still ends up in the right one, and only that one is kept
-        try { dir = await dir.getDirectoryHandle(RIGHT); }
-        catch { show('warn', `"${dir.name}" isn't the right folder`, `Pick the folder named ${RIGHT}. If it isn't there, play the map once so the game can make it.`); return; }
+      // From the Warcraft III folder, go straight to the save folder. Only that one is used and remembered.
+      const way = { 'warcraft iii': ['CustomMapData', RIGHT], custommapdata: [RIGHT], [RIGHT.toLowerCase()]: [] }[dir.name.toLowerCase()];
+      if (!way) { show('warn', `"${dir.name}" isn't the right folder`, 'Pick the folder named Warcraft III inside your Documents.'); return; }
+      try { for (const name of way) dir = await dir.getDirectoryHandle(name); }
+      catch (e) {
+        if (e.name !== 'NotFoundError') throw e;
+        show('warn', 'No Clash of Warcraft save in that folder', 'Pick the Warcraft III folder inside your Documents, not the one the game is installed in. If you did, play the map once and type -save, then try again.'); return;
       }
     }
     await start(dir);
   } catch (e) {
     if (e.name === 'AbortError') show('', 'Not connected', 'No folder was picked. Press the button when you are ready.');
-    else if (e.name === 'NotFoundError') { folder = null; await del('folder'); $('connect').textContent = 'Connect my save folder'; buttons(); show('warn', 'That folder is gone', 'Press the button and pick your save folder again.'); }
+    else if (e.name === 'NotFoundError') { folder = null; await del('folder'); $('connect').textContent = 'Connect my Warcraft III folder'; buttons(); show('warn', 'That folder is gone', 'Press the button and pick your Warcraft III folder again.'); }
     else show('bad', 'Could not open the folder', e.message);
   } finally { $('connect').disabled = false; }
 };
@@ -237,7 +241,7 @@ $('offline').onclick = async () => {
   finally { $('offline').disabled = false; }
 };
 $('forget').onclick = async () => {
-  running = false; folder = null; lastBase = sent = ''; await del('folder'); $('connect').textContent = 'Connect my save folder'; $('kept').hidden = true; buttons();
+  running = false; folder = null; lastBase = sent = ''; await del('folder'); $('connect').textContent = 'Connect my Warcraft III folder'; $('kept').hidden = true; buttons();
   draw(example()); $('caption').textContent = 'An example base. Yours is drawn here once you connect.';
   show('', 'Not connected', (await get('everSent')) && !paused ? 'Your last base is still online. Connect again if you want to take it offline.' : 'Press the button to connect again.');
 };
@@ -253,7 +257,7 @@ if (!window.showDirectoryPicker || !navigator.locks) {
   if (folder) {
     $('connect').textContent = 'Reconnect';
     if (await folder.queryPermission({ mode: 'readwrite' }) === 'granted') await start(folder);
-    else show('', 'Welcome back', 'Press Reconnect to use your save folder again.');
+    else show('', 'Welcome back', 'Press Reconnect to use your folder again.');
   }
 }
 new Worker('ticker.js').onmessage = step;
